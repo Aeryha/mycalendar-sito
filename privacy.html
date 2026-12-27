@@ -23,18 +23,19 @@
 <h1>Informativa sulla privacy</h1>
 <p class="sottotitolo">Applicazione Android <strong>MyCalendar</strong>
 (identificativo <code>aeryha.mycalendar</code>)</p>
-<p class="aggiornato">In vigore dal 27 novembre 2026 · Versione 1.1</p>
+<p class="aggiornato">In vigore dal 27 dicembre 2026 · Versione 1.2</p>
 
 <div class="sintesi">
   <p><strong>In breve.</strong> MyCalendar non ha un server. Chi pubblica l'app non riceve,
   non conserva e non può leggere i tuoi dati: restano sul tuo telefono e nel tuo account
   Google. L'app non contiene pubblicità, non raccoglie statistiche d'uso, non profila nessuno
   e non vende né cede dati a terzi.</p>
-  <p>Tre cose, però, escono dal telefono e vanno dette con chiarezza: la
+  <p>Quattro cose, però, escono dal telefono e vanno dette con chiarezza: la
   <strong>sincronizzazione</strong> con i servizi Google che hai scelto di collegare, il
   <strong>riconoscimento vocale</strong>, che è svolto dal servizio di sistema di Android e
-  non dall'app, e il <strong>download, una volta sola,</strong> del modello linguistico per
-  l'inserimento vocale. I dettagli sono qui sotto.</p>
+  non dall'app, il <strong>download, una volta sola,</strong> del modello linguistico per
+  l'inserimento vocale e la <strong>copia di sicurezza automatica di Android</strong>, che fa
+  il telefono se è attiva. I dettagli sono qui sotto.</p>
 </div>
 
 <h2>1. Chi pubblica l'app e come contattarlo</h2>
@@ -79,7 +80,8 @@ solo ciò che ha creato lei, e nessun'altra applicazione può leggere quella car
 modifiche fatte su telefoni diversi si possano unire senza cancellarsi a vicenda. Ogni file è
 contrassegnato da un <strong>identificativo casuale</strong> generato dall'app al primo
 backup: non è legato all'hardware del telefono né a te, e serve solo a distinguere i file.</p>
-<p>In quei file ci sono: i tipi di evento con le loro misure e i loro totali, le sequenze e le somme, il tema e le
+<p>In quei file ci sono: i tipi di evento con le loro misure e i loro totali, le misure senza
+evento con le loro quantità (punto 3.10), le sequenze e le somme, il tema e le
 preferenze d'aspetto, la lingua, le liste di memo e task, i messaggi programmati (incluso il
 destinatario e il testo), e l'elenco degli account Google collegati limitato a
 <strong>identificativo, indirizzo email e nome visualizzato</strong>.</p>
@@ -98,8 +100,10 @@ descritta al punto 3.2. L'immagine del profilo non viene salvata.</p>
 <h3>3.4 Credenziali di accesso</h3>
 <p>Per non chiederti la password a ogni avvio, l'app conserva i token rilasciati da Google
 nell'<strong>archivio cifrato del sistema operativo</strong> (<em>Android Keystore</em>,
-tramite <code>flutter_secure_storage</code>). Non lasciano mai il dispositivo: in particolare
-<strong>non vengono inclusi nella copia di sicurezza su Drive</strong>. Dopo una
+tramite <code>flutter_secure_storage</code>). L'app non li trasmette ad altri che a Google e
+<strong>non li include nella copia di sicurezza su Drive</strong>. La copia automatica di
+Android (punto 3.11) può contenerne la versione cifrata, ma non la chiave per leggerla, che
+non lascia il dispositivo. Dopo una
 reinstallazione dovrai perciò ricollegare gli account a mano.</p>
 
 <h3>3.5 Contatti</h3>
@@ -145,7 +149,8 @@ punto 3.2 e con la stessa autorizzazione <code>drive.appdata</code>, così che i
 completo su un altro dispositivo o dopo una reinstallazione. Viene salvata solo un'immagine
 che un tuo tema usa davvero; quando nessun tema la usa più, l'app la toglie da Drive da sola
 dopo 30 giorni (il tempo lasciato a un altro tuo dispositivo che potrebbe usarla ancora).
-Senza un account collegato l'immagine <strong>resta soltanto sul dispositivo</strong>.</p>
+Senza un account collegato l'app <strong>non la invia da nessuna parte</strong> (per la copia
+automatica di Android vedi il punto 3.11).</p>
 
 <h3>3.8 Notifiche e sveglie</h3>
 <p>Promemoria e messaggi programmati usano le notifiche e le sveglie di Android, impostate
@@ -157,6 +162,41 @@ Nessun dato esce dal telefono per questa funzione.</p>
 <p>L'app verifica se il dispositivo è collegato, per decidere se sincronizzare subito o
 accodare le modifiche. È una lettura locale di stato: non comporta geolocalizzazione, e
 infatti l'app <strong>non chiede alcun permesso di posizione</strong>.</p>
+
+<h3>3.10 Misure senza evento</h3>
+<p><strong>Cosa:</strong> se segni una misura senza creare un evento, per esempio i bicchieri
+d'acqua, l'app conserva il nome che le dai, l'unità, il colore, i totali e gli obiettivi che
+scegli e, per ogni quantità, il numero, il giorno a cui si riferisce e il momento in cui
+l'hai scritta o corretta.</p>
+<p><strong>Perché:</strong> sommare le quantità e mostrarti i totali, nel calendario e nelle
+statistiche.</p>
+<p><strong>Dove restano:</strong> sul telefono e, se hai collegato un account Google, nella
+copia di sicurezza descritta al punto 3.2. <strong>Non</strong> vengono scritte su Google
+Calendar. Senza un account collegato, l'app non le invia da nessuna parte (per la
+copia automatica di Android vedi il punto 3.11).</p>
+<p><strong>Che cosa segnare lo decidi tu.</strong> L'app non ti chiede dati sulla salute; se
+scegli di segnarne, per esempio il peso o un farmaco, seguono la stessa strada delle altre
+misure e chi pubblica l'app non li riceve.</p>
+<p><strong>Se le elimini:</strong> di una quantità eliminata resta solo un segno con un codice
+casuale e la data dell'eliminazione, senza il numero: serve a non farla tornare da un altro tuo
+dispositivo, e l'app lo toglie alla prima sincronizzazione dopo circa sei mesi. Nella copia di sicurezza di un altro dispositivo la
+quantità resta finché quel dispositivo non si sincronizza di nuovo.</p>
+
+<h3>3.11 Copia di sicurezza automatica di Android</h3>
+<p>Android ha una propria copia di sicurezza, diversa da quella descritta al punto 3.2. Se è
+attiva sul tuo telefono, <strong>il sistema, non l'app,</strong> salva di tanto in tanto i dati
+delle applicazioni nell'account Google scelto nelle impostazioni del telefono, e li rimette
+quando reinstalli l'app o configuri un telefono nuovo. Questo può avvenire <strong>anche se in
+MyCalendar non hai collegato nessun account</strong>.</p>
+<p><strong>Cosa può contenere:</strong> quasi tutti i dati che l'app tiene sul telefono, cioè
+eventi, misure, memo, messaggi programmati, impostazioni e immagini dei temi. Se superano i 25
+MB, Android non li copia.</p>
+<p><strong>Chi può leggerla:</strong> non chi pubblica l'app, né le altre applicazioni. Secondo
+la <a href="https://developer.android.com/identity/data/autobackup">documentazione di
+Android</a>, da Android 9 in poi la copia è cifrata con il PIN, la sequenza o la password di
+blocco del telefono, se ne hai impostato uno.</p>
+<p><strong>Come evitarla:</strong> si disattiva nelle impostazioni di backup del telefono, di
+solito sotto la voce Google. Vale per tutte le applicazioni, non solo per MyCalendar.</p>
 
 <h2>4. Soggetti terzi coinvolti</h2>
 
@@ -247,15 +287,18 @@ lettura dello stato della rete, e <strong>nessuno di essi dà accesso a dati per
 <p>Non essendoci un server, non c'è nulla da cancellare presso chi pubblica l'app. I dati
 restano fino a quando li tieni tu, e per rimuoverli:</p>
 <ul>
-  <li><strong>Dati sul telefono</strong> (copia locale degli eventi, impostazioni, immagini
-  dei temi, token di accesso): si cancellano disinstallando l'app, oppure da
+  <li><strong>Dati sul telefono</strong> (copia locale degli eventi, misure, impostazioni,
+  immagini dei temi, token di accesso): si cancellano disinstallando l'app, oppure da
   <em>Impostazioni &rarr; App &rarr; MyCalendar &rarr; Spazio di archiviazione &rarr; Cancella
   dati</em>.</li>
-  <li><strong>Copia di sicurezza su Google Drive</strong> (configurazione e immagini dei
-  temi): si rimuove dalle
+  <li><strong>Copia di sicurezza su Google Drive</strong> (configurazione, misure e immagini
+  dei temi): si rimuove dalle
   <a href="https://drive.google.com/drive/settings">impostazioni di Google Drive</a>, sezione
   di gestione delle app collegate, scegliendo l'eliminazione dei dati nascosti
   dell'applicazione.</li>
+  <li><strong>Copia automatica di Android</strong> (punto 3.11): si disattiva e si gestisce
+  dalle impostazioni di backup del telefono e dal tuo account Google. Finché c'è, reinstallando
+  l'app i dati possono tornare.</li>
   <li><strong>Autorizzazioni concesse all'app</strong>: si revocano da
   <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
   Va fatto per ciascun account che avevi collegato.</li>
@@ -308,7 +351,7 @@ pubblica di questo sito.</p>
 <footer>
   <p>MyCalendar · <a href="index.html">Home</a> ·
   <a href="termini.html">Termini di servizio</a></p>
-  <p>In vigore dal 27 novembre 2026.</p>
+  <p>In vigore dal 27 dicembre 2026.</p>
 </footer>
 
 </body>
